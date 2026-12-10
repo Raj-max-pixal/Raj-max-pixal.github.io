@@ -46,8 +46,8 @@ export const projects: Project[] = [
     longDescription:
       "MAXie is an AI-powered desktop companion experience combining personality-driven LLM responses with a delightful visual presence. Blurs the line between productivity tool and interactive companion — built with Python, prompt engineering, and desktop app frameworks.",
     techStack: ["Python", "LLM APIs", "Prompt Engineering", "Desktop App", "AI Agent Design"],
-    githubUrl: "https://github.com/Raj-max-pixal/MAXie-desktop-pet",
-    liveUrl: "https://github.com/Raj-max-pixal/MAXie-desktop-pet/releases",
+    githubUrl: "https://github.com/Raj-max-pixal/Maxie",
+    liveUrl: "https://maxie-download.vercel.app/",
     featured: true,
     accentColor: "#ec4899",
     imageBannerUrl: "/projects/maxie.png",
