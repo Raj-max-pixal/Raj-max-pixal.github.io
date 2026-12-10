@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, Play } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectPreview } from "./ProjectPreview";
 import { ProjectModal } from "./ProjectModal";
@@ -157,6 +157,19 @@ export function ProjectPanel({ project, index }: ProjectPanelProps) {
                   style={{ borderColor: `${project.accentColor}40`, color: project.accentColor }}
                 >
                   <ExternalLink size={12} /> Live Demo
+                </a>
+              )}
+              {project.videoUrl && (
+                <a
+                  href={project.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id={`${project.id}-video`}
+                  aria-label={`${project.name} video demo`}
+                  className="btn-ghost"
+                  style={{ borderColor: `${project.accentColor}40`, color: project.accentColor }}
+                >
+                  <Play size={12} /> Video Demo
                 </a>
               )}
             </div>

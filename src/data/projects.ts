@@ -7,6 +7,7 @@ export interface Project {
   techStack: string[];
   githubUrl: string | null;
   liveUrl: string | null;
+  videoUrl?: string;
   featured: boolean;
   accentColor: string;
   imageBannerUrl?: string;
@@ -85,6 +86,7 @@ export const projects: Project[] = [
     techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "MongoDB", "Google Gemini AI"],
     githubUrl: "https://github.com/Raj-max-pixal/janvoice-ai",
     liveUrl: "https://janvoice-ai-gxcz.vercel.app/",
+    videoUrl: "https://youtu.be/XbbxHpRO0C4",
     featured: false,
     accentColor: "#22c55e",
     problem: "Citizens' concerns and public feedback get scattered and lost, leaving authorities without a clear picture of which issues matter most.",

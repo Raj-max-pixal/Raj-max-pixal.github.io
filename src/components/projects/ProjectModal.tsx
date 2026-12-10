@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { X, Github, ExternalLink } from "lucide-react";
+import { X, Github, ExternalLink, Play } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/data/projects";
 
@@ -264,6 +264,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   <ExternalLink size={13} />
                   Live Demo
+                </a>
+              )}
+              {project.videoUrl && (
+                <a
+                  href={project.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id={`modal-${project.id}-video`}
+                  className="btn-outline"
+                  style={{ fontSize: "0.8rem", padding: "0.6rem 1.5rem" }}
+                >
+                  <Play size={13} />
+                  Video Demo
                 </a>
               )}
             </div>
