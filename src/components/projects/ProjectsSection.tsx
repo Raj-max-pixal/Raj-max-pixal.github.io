@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { projects } from "@/data/projects";
 import { ProjectPanel } from "./ProjectPanel";
 import { ProjectNetwork } from "./ProjectNetwork";
@@ -48,7 +49,15 @@ export function ProjectsSection() {
       ))}
 
       {/* GitHub CTA */}
-      <div style={{ textAlign: "center", padding: "3.5rem clamp(1.25rem,4vw,3.5rem)" }}>
+      <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.75rem", padding: "3.5rem clamp(1.25rem,4vw,3.5rem)" }}>
+        <Link
+          href="/projects"
+          id="projects-view-all"
+          className="btn-primary reveal"
+          style={{ display: "inline-flex" }}
+        >
+          View all projects →
+        </Link>
         <a
           href="https://github.com/Raj-max-pixal"
           target="_blank"

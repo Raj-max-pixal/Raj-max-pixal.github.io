@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Download } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
 const NAV_ITEMS = [
   { label: "Home",           href: "home" },
@@ -31,6 +32,17 @@ export function Navigation() {
   const [resumeHint, setResumeHint] = useState(false);
   const ticking = useRef(false);
   const moreRef = useRef<HTMLLIElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+  const onProjectsPage = pathname?.replace(/\/$/, "") === "/projects";
+
+  // Projects opens its own page; other items scroll on the home page, or go back home to that section.
+  const go = (id: string) => {
+    if (id === "projects") { router.push("/projects"); return; }
+    if (onProjectsPage) { router.push(id === "home" ? "/" : `/#${id}`); return; }
+    scrollTo(id);
+  };
+  const current = onProjectsPage ? "projects" : active;
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
@@ -47,6 +59,7 @@ export function Navigation() {
   useEffect(() => {
     const onScroll = () => {
       if (ticking.current) return;
+      if (window.location.pathname.replace(/\/$/, "") === "/projects") { setScrolled(window.scrollY > 48); return; }
       ticking.current = true;
       requestAnimationFrame(() => {
         setScrolled(window.scrollY > 48);
@@ -102,8 +115,8 @@ export function Navigation() {
       >
         {/* ── Shimmer Logo ─────────────────── */}
         <button
-          onClick={() => scrollTo("home")}
-          aria-label="Scroll to top"
+          onClick={() => go("home")}
+          aria-label={onProjectsPage ? "Go to home page" : "Scroll to top"}
           style={{
             background: "none", border: "none",
             padding: 0, position: "relative",
@@ -147,9 +160,9 @@ export function Navigation() {
           {NAV_PRIMARY.map(({ label, href }) => (
             <li key={href}>
               <button
-                onClick={() => scrollTo(href)}
-                className={`nav-link ${active === href ? "nav-active-pill" : ""}`}
-                aria-current={active === href ? "page" : undefined}
+                onClick={() => go(href)}
+                className={`nav-link ${current === href ? "nav-active-pill" : ""}`}
+                aria-current={current === href ? "page" : undefined}
               >
                 {label}
               </button>
@@ -194,7 +207,7 @@ export function Navigation() {
                 {NAV_MORE.map(({ label, href }) => (
                   <button
                     key={href}
-                    onClick={() => { scrollTo(href); setMoreOpen(false); }}
+                    onClick={() => { go(href); setMoreOpen(false); }}
                     style={{
                       display: "block",
                       width: "100%",
@@ -203,12 +216,12 @@ export function Navigation() {
                       border: "none",
                       padding: "0.5rem 0.85rem",
                       fontSize: "0.8rem",
-                      color: active === href ? "var(--accent)" : "var(--text-secondary)",
+                      color: current === href ? "var(--accent)" : "var(--text-secondary)",
                       borderRadius: "var(--r-md)",
                       transition: "background 0.15s, color 0.15s",
                     }}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLElement).style.color = "var(--text-primary)"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = active === href ? "var(--accent)" : "var(--text-secondary)"; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = current === href ? "var(--accent)" : "var(--text-secondary)"; }}
                   >
                     {label}
                   </button>
@@ -322,13 +335,13 @@ export function Navigation() {
         {NAV_ITEMS.map(({ label, href }) => (
           <button
             key={href}
-            onClick={() => { scrollTo(href); setMobileOpen(false); }}
+            onClick={() => { go(href); setMobileOpen(false); }}
             style={{
               background: "none", border: "none",
               fontSize: "clamp(1.5rem,7vw,2.2rem)",
               fontWeight: 700,
               letterSpacing: "-0.03em",
-              color: active === href ? "var(--accent)" : "var(--text-tertiary)",
+              color: current === href ? "var(--accent)" : "var(--text-tertiary)",
               transition: "color 0.2s",
             }}
           >
