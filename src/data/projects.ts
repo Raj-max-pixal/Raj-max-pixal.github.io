@@ -66,7 +66,7 @@ export const projects: Project[] = [
       "StudyBuddy AI is an intelligent learning assistant that leverages LLM technology to create personalized study sessions. It generates adaptive quizzes, explains concepts in multiple ways, and tracks progress — turning passive reading into active, measurable learning.",
     techStack: ["React", "Next.js", "LLM APIs", "Firebase", "TypeScript"],
     githubUrl: "https://github.com/Raj-max-pixal/studybuddy-ai",
-    liveUrl: "https://studybuddy-ai.app",
+    liveUrl: "https://studybuddy-ai-qwen.vercel.app/",
     featured: true,
     accentColor: "#a855f7",
     problem: "Students waste hours reading static textbooks without active recall or concept verification.",
