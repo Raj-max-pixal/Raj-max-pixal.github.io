@@ -68,6 +68,7 @@ export const projects: Project[] = [
     techStack: ["React", "Next.js", "LLM APIs", "Firebase", "TypeScript"],
     githubUrl: "https://github.com/Raj-max-pixal/studybuddy-ai",
     liveUrl: "https://studybuddy-ai-qwen.vercel.app/",
+    videoUrl: "https://youtu.be/Gw3P2bFuBoE",
     featured: true,
     accentColor: "#a855f7",
     problem: "Students waste hours reading static textbooks without active recall or concept verification.",
