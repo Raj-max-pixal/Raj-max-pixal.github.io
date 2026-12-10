@@ -106,6 +106,7 @@ export const projects: Project[] = [
     techStack: ["JavaScript", "HTML5", "CSS3", "Web Audio API", "Capacitor", "SQLite", "Supabase"],
     githubUrl: "https://github.com/Raj-max-pixal/Rebound",
     liveUrl: "https://rebound-max.vercel.app/",
+    videoUrl: "https://youtube.com/shorts/fIPylZMf1aA",
     featured: true,
     accentColor: "#10b981",
     imageBannerUrl: "/projects/rebound.png",
