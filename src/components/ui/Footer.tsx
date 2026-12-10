@@ -57,7 +57,7 @@ export function Footer() {
               id: "footer-github",
             },
             {
-              href: "https://linkedin.com/in/raja-saranya-ba9545342",
+              href: "https://www.linkedin.com/in/raja-saranya-t-ba9545342/",
               icon: <Linkedin size={14} />,
               label: "LinkedIn",
               id: "footer-linkedin",
