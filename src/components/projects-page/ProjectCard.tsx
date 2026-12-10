@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Trophy, Check } from "lucide-react";
+import { Trophy, Check, Info } from "lucide-react";
 import type { GalleryProject } from "@/data/projectGallery";
 import { ProjectPreview } from "./ProjectPreview";
 import { ProjectActions } from "./ProjectActions";
@@ -85,6 +85,10 @@ export function ProjectCard({ project, number, reversed }: Props) {
               </button>
             )}
           </div>
+
+          {project.note && (
+            <p className="pg-note"><Info size={13} aria-hidden="true" /> {project.note}</p>
+          )}
 
           <div className="pg-features">
             <p className="pg-mini-label">{project.featuresLabel}</p>

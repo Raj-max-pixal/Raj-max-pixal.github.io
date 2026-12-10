@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Navigation } from "@/components/navigation/Navigation";
+import { GlobalCursorNucleus } from "@/components/ui/GlobalCursorNucleus";
 import { galleryProjects, type GalleryCategory } from "@/data/projectGallery";
 import { AmbientBackground } from "./AmbientBackground";
 import { ProjectsHero } from "./ProjectsHero";
@@ -31,6 +32,8 @@ export function ProjectsPage() {
 
   return (
     <main className="pg-root">
+      {/* Same cursor as the homepage: the global CustomCursor (layout) + this nucleus glow. */}
+      <GlobalCursorNucleus />
       <AmbientBackground />
       <Navigation />
       <ProjectsHero total={galleryProjects.length} />

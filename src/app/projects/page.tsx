@@ -4,7 +4,7 @@ import { ProjectsPage } from "@/components/projects-page/ProjectsPage";
 
 const title = "Projects — Rajasaranya.T | AI, Web & App Projects";
 const description =
-  "Eight real projects by Rajasaranya.T: Lumi, JanVoice AI, Rebound, MAXie, Project Graveyard, MultiMax AI Hub, MultiMax AI Growth Studio and Saarthi Voice — AI, full-stack, productivity and hackathon builds.";
+  "17 real projects by Rajasaranya.T — from Lumi, JanVoice AI, MAXie and Study Buddy AI to FireWatch AI, CyberTrace AI and AgriDirect: AI, cybersecurity, education, environmental, agriculture and web builds.";
 
 export const metadata: Metadata = {
   title,

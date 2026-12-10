@@ -28,14 +28,21 @@ export function ProjectActions({ project }: { project: GalleryProject }) {
           {project.liveLabel ?? "View Live Project"} <ArrowUpRight size={15} />
         </Magnetic>
       )}
-      <Magnetic href={project.githubUrl} className="pg-btn pg-btn-ghost" label={`${project.name} GitHub repository (opens in a new tab)`}>
-        <Github size={14} /> GitHub Repository <ArrowUpRight size={14} />
-      </Magnetic>
+      {project.githubUrl && (
+        <Magnetic href={project.githubUrl} className="pg-btn pg-btn-ghost" label={`${project.name} GitHub repository (opens in a new tab)`}>
+          <Github size={14} /> GitHub Repository <ArrowUpRight size={14} />
+        </Magnetic>
+      )}
       {project.videoUrl && (
         <Magnetic href={project.videoUrl} className="pg-btn pg-btn-ghost pg-btn-video" label={`Watch ${project.name} project video on YouTube (opens in a new tab)`}>
           <span className="pg-play"><Play size={10} fill="currentColor" /></span> Watch Project Video
         </Magnetic>
       )}
+      {project.extraLinks?.map(link => (
+        <Magnetic key={link.url} href={link.url} className="pg-btn pg-btn-ghost" label={`${project.name} — ${link.label} (opens in a new tab)`}>
+          {link.label} <ArrowUpRight size={14} />
+        </Magnetic>
+      ))}
       {project.certificate && (
         <Magnetic href={project.certificate.url} className="pg-btn pg-btn-ghost" label={`View ${project.name} certificate (opens in a new tab)`}>
           <Award size={14} /> View Certificate <ArrowUpRight size={14} />

@@ -457,3 +457,87 @@
 
 /* Keep Lucide icons at their set size (globals.css stretches `div > svg`). */
 .pg-root svg.lucide { width: auto; height: auto; max-width: none; max-height: none; display: inline-block; flex-shrink: 0; }
+
+/* ─── Notes & accents for projects 09–17 ─────────────────────────── */
+.pg-note {
+  display: flex; gap: 0.5rem; align-items: flex-start; margin: 0 0 1.25rem; padding: 0.6rem 0.8rem;
+  font-size: 0.8rem; line-height: 1.5; color: #cbd5e1; border-radius: 10px;
+  background: rgba(148,163,184,0.08); border: 1px solid rgba(148,163,184,0.18);
+}
+.pg-note svg { flex-shrink: 0; margin-top: 2px; color: var(--pa); }
+
+.pg-acc-memory { left: -18px; top: 12%; display: flex; flex-direction: column; gap: 0.45rem; align-items: flex-start; }
+.pg-mem-core {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 0.75rem/1 var(--font-display, inherit);
+  color: #fff; background: radial-gradient(circle at 35% 30%, var(--pb), var(--pa)); box-shadow: 0 0 24px var(--pa);
+  animation: pg-bob 3s ease-in-out infinite;
+}
+.pg-mem-chip {
+  font-size: 0.68rem; padding: 0.3rem 0.6rem; border-radius: 999px; color: #f5f3ff;
+  background: rgba(20,14,40,0.8); border: 1px solid color-mix(in srgb, var(--pa) 60%, transparent);
+  backdrop-filter: blur(8px); animation: pg-bob 3.4s ease-in-out infinite;
+}
+.pg-mem-chip.m1 { animation-delay: 0.5s; margin-left: 12px; }
+.pg-mem-chip.m2 { animation-delay: 1s; margin-left: 4px; }
+
+.pg-acc-pipeline { left: 50%; bottom: -16px; transform: translateX(-50%); display: flex; gap: 0.3rem; }
+.pg-acc-pipeline span {
+  font-size: 0.65rem; letter-spacing: 0.04em; padding: 0.3rem 0.55rem; border-radius: 8px; color: #e0f2fe;
+  background: rgba(8,12,28,0.85); border: 1px solid rgba(34,211,238,0.3); white-space: nowrap;
+  animation: pg-step 2.25s ease-in-out infinite;
+}
+@keyframes pg-step { 0%, 100% { border-color: rgba(34,211,238,0.25); box-shadow: none; } 20% { border-color: var(--pb); box-shadow: 0 0 14px var(--pb); } }
+
+.pg-acc-geo { inset: 34px 0 0 0; }
+.pg-acc-geo i {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--pa);
+  box-shadow: 0 0 12px var(--pa);
+}
+.pg-acc-geo i::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--pa);
+  animation: pg-ring 2s ease-out infinite; animation-delay: inherit;
+}
+
+.pg-acc-air { inset: 0; overflow: visible; }
+.pg-air-tag {
+  position: absolute; right: -10px; top: -14px; font-size: 0.68rem; padding: 0.3rem 0.65rem; border-radius: 999px;
+  color: #ecfeff; background: rgba(6,40,40,0.85); border: 1px solid rgba(52,211,153,0.45);
+}
+.pg-acc-air i {
+  position: absolute; bottom: -8px; width: 8px; height: 8px; border-radius: 50%;
+  background: color-mix(in srgb, var(--pb) 70%, transparent); filter: blur(1px);
+  animation: pg-drift 4s ease-in infinite;
+}
+@keyframes pg-drift { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.9; } 100% { transform: translateY(-160px) translateX(14px); opacity: 0; } }
+
+.pg-acc-health { right: -14px; bottom: -14px; width: 160px; height: 40px; filter: drop-shadow(0 0 6px var(--pa)); }
+.pg-acc-health polyline { fill: none; stroke: var(--pa); stroke-width: 2; stroke-dasharray: 220; stroke-dashoffset: 220; animation: pg-ecg 2.4s linear infinite; }
+@keyframes pg-ecg { to { stroke-dashoffset: -220; } }
+
+.pg-acc-market { right: -16px; bottom: 12%; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
+.pg-market-tag {
+  font-size: 0.68rem; padding: 0.3rem 0.6rem; border-radius: 999px; color: #f7fee7;
+  background: rgba(10,30,12,0.85); border: 1px solid rgba(34,197,94,0.45);
+}
+.pg-acc-market .pg-bars { width: 96px; height: 56px; }
+
+.pg-acc-brand { inset: -10px; border-radius: 22px; pointer-events: none; }
+.pg-acc-brand span {
+  position: absolute; inset: 0; border-radius: inherit; border: 1px solid transparent;
+  background: conic-gradient(from var(--pg-angle, 0deg), transparent 70%, var(--pa), var(--pb), transparent) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.6; animation: pg-brand-spin 6s linear infinite;
+}
+@property --pg-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes pg-brand-spin { to { --pg-angle: 360deg; } }
+
+@media (max-width: 768px) {
+  .pg-acc-memory, .pg-acc-market { display: none; }
+  .pg-acc-pipeline span { font-size: 0.58rem; padding: 0.25rem 0.4rem; }
+  .pg-air-tag { right: 6px; }
+  .pg-acc-health { right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-acc-memory *, .pg-acc-pipeline span, .pg-acc-geo i::after, .pg-acc-air i, .pg-acc-health polyline, .pg-acc-brand span { animation: none !important; }
+  .pg-acc-health polyline { stroke-dashoffset: 0; }
+}
