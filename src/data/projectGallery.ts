@@ -230,6 +230,8 @@ export const galleryProjects: GalleryProject[] = [
     filters: ["productivity", "web", "ai"],
     githubUrl: "https://github.com/Raj-max-pixal/Grayveyard",
     liveUrl: "https://project-graveyard-xi.vercel.app/",
+    videoUrl: "https://youtu.be/DQQ1-OxKh9s",
+    certificate: { label: "Certificate on LinkedIn", url: "https://lnkd.in/p/gmBUFtJ4" },
     screenshot: "/images/projects/graveyard.webp",
     screenshotAlt: "Project Graveyard overview: Unfinished isn't the end",
     accent: "#22c55e",

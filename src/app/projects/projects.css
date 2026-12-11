@@ -266,6 +266,8 @@
 .pg-btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); }
 .pg-btn-video:hover { border-color: rgba(248,113,113,0.5); }
 .pg-play { width: 18px; height: 18px; border-radius: 50%; background: #ef4444; display: inline-flex; align-items: center; justify-content: center; color: #fff; padding-left: 1px; }
+.pg-btn-cert:hover { border-color: rgba(10,102,194,0.65); }
+.pg-linkedin { width: 18px; height: 18px; border-radius: 50%; background: #0a66c2; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
 .pg-btn-lg { padding: 0.95rem 1.6rem; font-size: 0.92rem; border-radius: 14px; }
 .pg-btn:focus-visible, .pg-pill:focus-visible, .pg-readmore:focus-visible, .pg-back-link:focus-visible { outline: 2px solid var(--pg-cyan); outline-offset: 3px; }
 

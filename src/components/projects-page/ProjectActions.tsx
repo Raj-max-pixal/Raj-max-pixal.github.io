@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowUpRight, Github, Play, Award } from "lucide-react";
+import { ArrowUpRight, Github, Play, Linkedin } from "lucide-react";
 import type { GalleryProject } from "@/data/projectGallery";
 
 function Magnetic({ children, className, href, label }: { children: React.ReactNode; className: string; href: string; label: string }) {
@@ -44,8 +44,8 @@ export function ProjectActions({ project }: { project: GalleryProject }) {
         </Magnetic>
       ))}
       {project.certificate && (
-        <Magnetic href={project.certificate.url} className="pg-btn pg-btn-ghost" label={`View ${project.name} certificate (opens in a new tab)`}>
-          <Award size={14} /> View Certificate <ArrowUpRight size={14} />
+        <Magnetic href={project.certificate.url} className="pg-btn pg-btn-ghost pg-btn-cert" label={`View ${project.name} certificate on LinkedIn (opens in a new tab)`}>
+          <span className="pg-linkedin"><Linkedin size={10} fill="currentColor" /></span> View Certificate
         </Magnetic>
       )}
     </div>
