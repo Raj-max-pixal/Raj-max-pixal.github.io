@@ -58,6 +58,14 @@ export function ProjectCard({ project, number, reversed }: Props) {
             <div className="pg-event">
               <Trophy size={13} aria-hidden="true" />
               <span><strong>{project.event.kind}:</strong> {project.event.name}</span>
+              {project.affiliations && project.affiliations.length > 0 && (
+                <span className="pg-event-logos">
+                  {project.affiliations.map(a => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={a.name} src={a.logo} alt={a.name} title={a.name} loading="lazy" decoding="async" />
+                  ))}
+                </span>
+              )}
             </div>
           )}
 

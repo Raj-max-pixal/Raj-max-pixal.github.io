@@ -23,7 +23,7 @@ export function DevelopmentPhilosophy() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
         >
-          More than just <span className="pg-gradient-text">lines of code.</span>
+          Building <span className="pg-gradient-text">Beyond Boundaries.</span>
         </motion.h2>
         <motion.div
           className="pg-philo-text"

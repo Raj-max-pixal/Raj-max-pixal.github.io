@@ -53,6 +53,10 @@ export interface GalleryProject {
   note?: string;
   /** Only add when a real certificate exists. */
   certificate?: { label: string; url: string };
+  /** Extra real key art / screenshots shown after the main screenshot. */
+  keyArt?: { src: string; alt: string; fit?: "cover" | "contain" }[];
+  /** Verified organizer or platform logos, shown subtly beside the event. */
+  affiliations?: { name: string; logo: string }[];
   screenshot: string;
   screenshotAlt: string;
   accent: string;
@@ -159,6 +163,7 @@ export const galleryProjects: GalleryProject[] = [
     event: { kind: "Hackathon", name: "CSC Back to School" },
     screenshot: "/images/projects/rebound.webp",
     screenshotAlt: "Rebound world screen with level, XP and Focustown missions",
+    keyArt: [{ src: "/images/projects/rebound.png", alt: "Rebound key art: Reset. Refocus. Rebuild. Rebound.", fit: "cover" }],
     accent: "#10b981",
     accent2: "#facc15",
     previewStyle: "game",
@@ -193,6 +198,7 @@ export const galleryProjects: GalleryProject[] = [
     videoUrl: "https://youtu.be/G7vL_V50Bc0",
     screenshot: "/images/projects/maxie.webp",
     screenshotAlt: "MAXie download site showing the MAXie companion character",
+    keyArt: [{ src: "/images/projects/maxie.png", alt: "MAXie neon key art: your desktop AI companion", fit: "contain" }],
     accent: "#22d3ee",
     accent2: "#a78bfa",
     previewStyle: "companion",
@@ -406,6 +412,7 @@ export const galleryProjects: GalleryProject[] = [
     liveUrl: "https://promiseosnebius.vercel.app/",
     videoUrl: "https://youtu.be/deFaAxUnWUQ",
     event: { kind: "Hackathon", name: "Nebius × NVIDIA Global AI Hackathon" },
+    affiliations: [{ name: "NVIDIA", logo: "/images/affiliations/nvidia.svg" }],
     screenshot: "/images/projects/promiseos.webp",
     screenshotAlt: "PromiseOS Today view: Three promises need a decision today",
     accent: "#22d3ee",
@@ -446,6 +453,7 @@ export const galleryProjects: GalleryProject[] = [
     liveUrl: "https://firewatch-ai-yud3.onrender.com/",
     videoUrl: "https://youtu.be/fnoFJSetXv4",
     event: { kind: "Challenge", name: "NASA Space Apps Challenge 2026 — Harmonization of MODIS and VIIRS Hot Spots" },
+    affiliations: [{ name: "NASA", logo: "/images/affiliations/nasa.svg" }],
     screenshot: "/images/projects/firewatch.webp",
     screenshotAlt: "FireWatch AI overview: satellite fire map of Tamil Nadu and VIIRS/MODIS activity trend",
     accent: "#f97316",

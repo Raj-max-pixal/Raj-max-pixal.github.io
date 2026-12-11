@@ -16,7 +16,7 @@ export function ProjectsCTA() {
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
         >
-          Have an idea? <br /><span className="pg-gradient-text">Let&apos;s build something extraordinary.</span>
+          Have an Idea? <br /><span className="pg-gradient-text">Let&apos;s Build It.</span>
         </motion.h2>
         <motion.p
           className="pg-cta-desc"

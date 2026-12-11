@@ -21,7 +21,11 @@ export function ProjectsPage() {
     return galleryProjects
       .map((project, index) => ({ project, number: index + 1 }))
       .filter(({ project }) => filter === "all" || project.filters.includes(filter))
-      .filter(({ project }) => !q || project.name.toLowerCase().includes(q));
+      .filter(({ project }) => {
+        if (!q) return true;
+        const haystack = [project.name, project.category, project.tagline, ...project.techStack].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
   }, [filter, query]);
 
   const counts = useMemo(() => {
