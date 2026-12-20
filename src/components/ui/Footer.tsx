@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 export function Footer() {
@@ -45,6 +46,23 @@ export function Footer() {
           >
             Software Engineer · AI Builder · CloudSecOps Explorer
           </span>
+        </div>
+
+        {/* Quick page links */}
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+          <Link
+            href="/projects"
+            style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textDecoration: "none" }}
+          >
+            Projects
+          </Link>
+          <Link
+            href="/community"
+            id="footer-community"
+            style={{ fontSize: "0.78rem", color: "var(--text-secondary)", textDecoration: "none" }}
+          >
+            Community
+          </Link>
         </div>
 
         {/* Social links */}

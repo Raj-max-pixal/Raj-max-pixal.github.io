@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X, Download } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -8,6 +9,7 @@ const NAV_ITEMS = [
   { label: "Home",           href: "home" },
   { label: "About",          href: "about" },
   { label: "Projects",       href: "projects" },
+  { label: "Community",      href: "community" },
   { label: "Journey",        href: "journey" },
   { label: "Skills",         href: "skills" },
   { label: "Education",      href: "education" },
@@ -16,8 +18,13 @@ const NAV_ITEMS = [
   { label: "Contact",        href: "contact" },
 ];
 
-const NAV_PRIMARY = NAV_ITEMS.filter(item => ["Home", "About", "Projects", "Journey", "Skills"].includes(item.label));
-const NAV_MORE    = NAV_ITEMS.filter(item => !["Home", "About", "Projects", "Journey", "Skills"].includes(item.label));
+const ROUTE_PAGES: Record<string, string> = {
+  projects: "/projects",
+  community: "/community",
+};
+
+const NAV_PRIMARY = NAV_ITEMS.filter(item => ["Home", "About", "Projects", "Community", "Journey", "Skills"].includes(item.label));
+const NAV_MORE    = NAV_ITEMS.filter(item => !["Home", "About", "Projects", "Community", "Journey", "Skills"].includes(item.label));
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -34,15 +41,18 @@ export function Navigation() {
   const moreRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
   const router = useRouter();
-  const onProjectsPage = pathname?.replace(/\/$/, "") === "/projects";
+  const normalizedPath = pathname?.replace(/\/$/, "") || "/";
+  const onProjectsPage = normalizedPath === "/projects";
+  const onCommunityPage = normalizedPath === "/community";
+  const onSubPage = onProjectsPage || onCommunityPage;
 
-  // Projects opens its own page; other items scroll on the home page, or go back home to that section.
+  // Projects and Community open dedicated pages; other items scroll on home, or return home to that section.
   const go = (id: string) => {
-    if (id === "projects") { router.push("/projects"); return; }
-    if (onProjectsPage) { router.push(id === "home" ? "/" : `/#${id}`); return; }
+    if (ROUTE_PAGES[id]) { router.push(ROUTE_PAGES[id]); return; }
+    if (onSubPage) { router.push(id === "home" ? "/" : `/#${id}`); return; }
     scrollTo(id);
   };
-  const current = onProjectsPage ? "projects" : active;
+  const current = onProjectsPage ? "projects" : onCommunityPage ? "community" : active;
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
@@ -59,7 +69,8 @@ export function Navigation() {
   useEffect(() => {
     const onScroll = () => {
       if (ticking.current) return;
-      if (window.location.pathname.replace(/\/$/, "") === "/projects") { setScrolled(window.scrollY > 48); return; }
+      const p = window.location.pathname.replace(/\/$/, "");
+      if (p === "/projects" || p === "/community") { setScrolled(window.scrollY > 48); return; }
       ticking.current = true;
       requestAnimationFrame(() => {
         setScrolled(window.scrollY > 48);
@@ -116,7 +127,7 @@ export function Navigation() {
         {/* ── Shimmer Logo ─────────────────── */}
         <button
           onClick={() => go("home")}
-          aria-label={onProjectsPage ? "Go to home page" : "Scroll to top"}
+          aria-label={onSubPage ? "Go to home page" : "Scroll to top"}
           style={{
             background: "none", border: "none",
             padding: 0, position: "relative",
@@ -159,13 +170,23 @@ export function Navigation() {
         <ul role="list" style={{ display: "flex", gap: "0.25rem", listStyle: "none", alignItems: "center" }} className="hide-mobile">
           {NAV_PRIMARY.map(({ label, href }) => (
             <li key={href}>
-              <button
-                onClick={() => go(href)}
-                className={`nav-link ${current === href ? "nav-active-pill" : ""}`}
-                aria-current={current === href ? "page" : undefined}
-              >
-                {label}
-              </button>
+              {ROUTE_PAGES[href] ? (
+                <Link
+                  href={ROUTE_PAGES[href]}
+                  className={`nav-link ${current === href ? "nav-active-pill" : ""}`}
+                  aria-current={current === href ? "page" : undefined}
+                >
+                  {label}
+                </Link>
+              ) : (
+                <button
+                  onClick={() => go(href)}
+                  className={`nav-link ${current === href ? "nav-active-pill" : ""}`}
+                  aria-current={current === href ? "page" : undefined}
+                >
+                  {label}
+                </button>
+              )}
             </li>
           ))}
 
@@ -332,22 +353,42 @@ export function Navigation() {
           transition: "opacity 0.35s ease",
         }}
       >
-        {NAV_ITEMS.map(({ label, href }) => (
-          <button
-            key={href}
-            onClick={() => { go(href); setMobileOpen(false); }}
-            style={{
-              background: "none", border: "none",
-              fontSize: "clamp(1.5rem,7vw,2.2rem)",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              color: current === href ? "var(--accent)" : "var(--text-tertiary)",
-              transition: "color 0.2s",
-            }}
-          >
-            {label}
-          </button>
-        ))}
+        {NAV_ITEMS.map(({ label, href }) =>
+          ROUTE_PAGES[href] ? (
+            <Link
+              key={href}
+              href={ROUTE_PAGES[href]}
+              onClick={() => setMobileOpen(false)}
+              style={{
+                background: "none",
+                border: "none",
+                textDecoration: "none",
+                fontSize: "clamp(1.5rem,7vw,2.2rem)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                color: current === href ? "var(--accent)" : "var(--text-tertiary)",
+                transition: "color 0.2s",
+              }}
+            >
+              {label}
+            </Link>
+          ) : (
+            <button
+              key={href}
+              onClick={() => { go(href); setMobileOpen(false); }}
+              style={{
+                background: "none", border: "none",
+                fontSize: "clamp(1.5rem,7vw,2.2rem)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                color: current === href ? "var(--accent)" : "var(--text-tertiary)",
+                transition: "color 0.2s",
+              }}
+            >
+              {label}
+            </button>
+          )
+        )}
         <a
           href="mailto:rajasaranyaraj20@gmail.com"
           className="btn-ghost"

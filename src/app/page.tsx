@@ -8,6 +8,7 @@ import { SkillsSection } from "@/components/skills/SkillsSection";
 import { HackathonsSection } from "@/components/hackathons/HackathonsSection";
 import { EducationSection } from "@/components/education/EducationSection";
 import { CertificationsSection } from "@/components/certifications/CertificationsSection";
+import { CommunitySection } from "@/components/community/CommunitySection";
 import { PlatformMarquee } from "@/components/ui/PlatformMarquee";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/ui/Footer";
@@ -30,6 +31,7 @@ export default function Home() {
       <HackathonsSection />
       <EducationSection />
       <CertificationsSection />
+      <CommunitySection />
       <ContactSection />
       <Footer />
     </main>
