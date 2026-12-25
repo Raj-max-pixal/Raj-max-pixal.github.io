@@ -35,6 +35,13 @@ jobs:
       - name: Build Next.js
         run: npm run build
 
+      - name: Forward other spellings of the MAZINDI address to the game
+        run: |
+          for name in Mazindi mazindi MAZINDI Indiaverse indiaverse; do
+            mkdir -p "out/$name"
+            printf '%s' '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MAZINDI</title><link rel="canonical" href="https://rajasaranya.me/MazIndi/"><meta http-equiv="refresh" content="0; url=/MazIndi/"></head><body><a href="/MazIndi/">Play MAZINDI</a></body></html>' > "out/$name/index.html"
+          done
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
